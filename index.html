@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You | A Special Proposal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti for Subtle Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Elegant Serif & Clean Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background-color: #0d0a07;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(194, 154, 79, 0.14) 0%, transparent 55%),
+                radial-gradient(rgba(212, 175, 110, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 34px 34px;
+            color: #f3e8d2;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Luxury Dark Obsidian & Gold Card Box */
+        .luxury-card,
+        .luxury-card.black-gold-theme {
+            background: rgba(20, 15, 11, 0.88);
+            border: 1px solid rgba(212, 175, 110, 0.38);
+            border-radius: 1.5rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 232, 210, 0.08);
+            backdrop-filter: blur(12px);
+            position: relative;
+            width: 100%;
+        }
+
+        .font-serif-en {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .font-serif-mr {
+            font-family: 'Tiro Devanagari Marathi', serif;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f9f0dc 0%, #e5cb94 45%, #f5e6c4 75%, #c29a4f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #e7cc90 0%, #c9a152 50%, #a57d34 100%);
+            color: #120e0a;
+            box-shadow: 0 8px 25px rgba(201, 161, 82, 0.25);
+        }
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #f3dca6 0%, #d4af62 50%, #b78d3e 100%);
+            box-shadow: 0 10px 30px rgba(201, 161, 82, 0.4);
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto;
+            width: 100%;
+            max-width: 200px;
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(212, 175, 110, 0.65), transparent);
+        }
+        .gold-divider span {
+            color: #d4af6e;
+            font-size: 11px;
+        }
+
+        .luxury-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Subtle ambient dust/bokeh particles */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ambient-dot {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(235, 198, 155, 0.55) 0%, rgba(235, 198, 155, 0) 70%);
+            animation: driftUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes driftUp {
+            0% { transform: translateY(10vh) scale(0.8); opacity: 0; }
+            25% { opacity: 0.45; }
+            75% { opacity: 0.35; }
+            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Gentle sparkle feedback */
+        .soft-sparkle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #d4af7a;
+            box-shadow: 0 0 10px #d4af7a, 0 0 18px #f4e2c6;
+            pointer-events: none;
+            z-index: 50;
+            animation: sparkleFade 1.4s ease-out forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+        }
+
+        /* Smooth editorial fade-in */
+        .fade-in {
+            animation: editorialFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes editorialFade {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom subtle scrollbar for love letter */
+        .letter-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 110, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6 min-h-[100dvh]">
+
+    <!-- Background Music Player -->
+    <audio id="bg-music" loop>
+        <source src="your-romantic-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Minimal Floating Music Toggle Button (Bottom Left) -->
+    <button id="music-toggle-btn" onclick="toggleMusic()" title="Play / Pause Music"
+        class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#16110d]/95 backdrop-blur-md border border-[#d4af6e]/45 text-[#e8cf9b] shadow-xl flex items-center justify-center hover:border-[#d4af6e] hover:scale-105 active:scale-95 transition-all">
+        <span id="music-icon" class="text-sm font-medium">♪</span>
+    </button>
+
+    <!-- Ambient Warm Bokeh Background -->
+    <div id="ambient-bg" class="ambient-bg"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 w-full max-w-xl mx-auto pb-12 sm:pb-0">
+
+        <!-- Minimal Progress Bar -->
+        <div id="progress-container" class="hidden mb-4 sm:mb-6 bg-[#261f18] rounded-full h-1 w-full overflow-hidden border border-[#d4af6e]/20">
+            <div id="progress-bar" class="bg-gradient-to-r from-[#a57d34] via-[#e7cc90] to-[#c9a152] h-1 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+
+        <!-- Frameless Content Area directly on Page -->
+        <div id="app-card" class="luxury-card px-4 py-6 sm:px-6 sm:py-10 text-center transition-all duration-300 overflow-hidden">
+            <div id="card-content"></div>
+        </div>
+
+    </div>
+
+    <!-- Minimal Toast Notification -->
+    <div id="toast-msg" class="fixed top-4 sm:top-6 left-1/2 transform -translate-x-1/2 w-[90%] max-w-sm text-center bg-[#16110d] text-[#f3e8d2] border border-[#d4af6e]/50 px-4 sm:px-5 py-2.5 rounded-full shadow-2xl font-medium text-xs tracking-wide z-50 transition-all duration-300 opacity-0 pointer-events-none">
+    </div>
+
+    <script>
+        // ==========================================
+        // Core Config, State & DOM References
+        // ==========================================
+        const YOUR_WHATSAPP_NUMBER = "919876543210"; // तुमचा WhatsApp नंबर इथे टाका
+
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress-bar');
+        const cardContentEl = document.getElementById('card-content');
+        const cardEl = document.getElementById('app-card');
+        const toastEl = document.getElementById('toast-msg');
+
+        let userAnswers = [];
+        let currentStep = -1;
+        let gameTimer = null;
+        let letterTimer = null;
+        let currentPhotoIndex = 0;
+        let selectedOptionForCurrent = null;
+
+        const questions = [
+            {
+                label: "पहिला प्रश्न",
+                question: "आपली पहिली खास आठवण कोणती होती जी तुला आजही हसवते?",
+                options: [
+                    { text: "आपलं पहिलं बोलणं आणि हसणं", reply: "आपलं पहिलं बोलणं आणि हसणं" },
+                    { text: "जेव्हा पहिल्यांदा आपण भेटलो", reply: "जेव्हा पहिल्यांदा आपण भेटलो" },
+                    { text: "तुझ्या आणि माझ्या गप्पा", reply: "तुझ्या आणि माझ्या गप्पा" }
+                ]
+            },
+            {
+                label: "दुसरा प्रश्न",
+                question: "माझ्यासोबत पुढची डेट तुला कशी हवी आहे?",
+                options: [
+                    { text: "शांत कॅफेमध्ये कॉफी आणि गप्पा", reply: "शांत कॅफेमध्ये कॉफी आणि गप्पा" },
+                    { text: "लाँग ड्राईव्ह आणि गाणी", reply: "लाँग ड्राईव्ह आणि गाणी" },
+                    { text: "समुद्रकिनारी सूर्यास्त पाहत चालणं", reply: "समुद्रकिनारी सूर्यास्त पाहत चालणं" }
+                ]
+            },
+            {
+                label: "तिसरा प्रश्न",
+                question: "आजच्या या खास क्षणाबद्दल तुला काय वाटतंय?",
+                options: [
+                    { text: "खूप छान आणि खास वाटतंय", reply: "खूप छान आणि खास वाटतंय" },
+                    { text: "मी खूप आनंदी आहे", reply: "मी खूप आनंदी आहे" },
+                    { text: "शब्दांत सांगता येणार नाही इतकं छान", reply: "शब्दांत सांगता येणार नाही इतकं छान" }
+                ]
+            }
+        ];
+
+        const memoryPhotos = [
+            { url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80", caption: "आपल्या पहिल्या खास क्षणांची सुंदर सुरुवात." },
+            { url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80", caption: "तुझं हसणं हेच माझ्या आनंदाचं खरं कारण आहे." },
+            { url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80", caption: "तू सोबत असली की प्रत्येक रस्ता सोपा वाटतो." },
+            { url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=600&q=80", caption: "साध्या क्षणांनाही खास बनवण्याची जादू तुझ्यात आहे." },
+            { url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&q=80", caption: "तुझ्यासोबतची प्रत्येक भेट एक गोड आठवण बनते." },
+            { url: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80", caption: "कधी न संपणाऱ्या गप्पा आणि आपलं हसणं." },
+            { url: "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=600&q=80", caption: "माझ्या आयुष्यातील सर्वात सुंदर भेट म्हणजे तू." },
+            { url: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600&q=80", caption: "कायम तुझा हात धरून चालण्याची इच्छा आहे." },
+            { url: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80", caption: "प्रत्येक संध्याकाळ तुझ्यासोबत अशीच शांत असावी." },
+            { url: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&q=80", caption: "आणि आपली ही सुंदर कहाणी अशीच कायम राहो..." }
+        ];
+
+        const reasonsList = [
+            "तुझं साधं आणि मनमोकळं हसणं माझा पूर्ण दिवस सुंदर बनवतं.",
+            "तू प्रत्येक गोष्ट मनापासून करतेस आणि इतरांची खूप काळजी घेतेस.",
+            "तुझ्यासोबत बोलताना वेळेचं भानच राहत नाही.",
+            "कठीण वेळेतही तुझ्या एका शब्दाने मला खूप धीर मिळतो.",
+            "तू जशी आहेस तशीच खूप खरी आणि सुंदर आहेस.",
+            "तुझा रागही कधीकधी खूप गोड वाटतो.",
+            "माझ्या छोट्या-छोट्या गोष्टी लक्षात ठेवण्याची तुझी सवय मला खूप आवडते.",
+            "तू माझ्या आयुष्यात आल्यापासून सगळं काही अधिक सकारात्मक वाटतं.",
+            "तुझ्या डोळ्यांत पाहिल्यावर एक वेगळीच शांतता जाणवते.",
+            "कारण तू फक्त खास नाहीस... तू माझ्यासाठी माझं संपूर्ण जग आहेस."
+        ];
+
+        const secretLetterText = `प्रिय माझी राणी, ❤️
+
+हे पत्र लिहायला बसलोय, पण खरं सांगू का? तुझ्याबद्दल मनात जेवढं प्रेम आहे, ते शब्दांत व्यक्त करणं कदाचित मला कधीच जमणार नाही.
+
+तू माझ्या आयुष्यात आलीस आणि नकळत माझं संपूर्ण जगच बदलून गेलं. आधी साध्या वाटणाऱ्या प्रत्येक क्षणाला तुझ्यामुळे एक वेगळाच अर्थ मिळाला. तुझं ते निरागस हसणं, तुझं प्रेमाने बोलणं, माझी काळजी घेणं आणि अगदी छोट्या छोट्या गोष्टींमधून मला आनंद देणं… या सगळ्या गोष्टींनी तू माझ्या मनात अशी जागा निर्माण केली आहेस, जी कोणीच कधीच घेऊ शकणार नाही.
+
+कधी कधी वाटतं, देवाने माझ्यासाठी काहीतरी खूप सुंदर जपून ठेवलं होतं आणि ते म्हणजे **तू!** तू फक्त माझं प्रेम नाहीस, तर माझा आनंद, माझी शांतता, माझं हसू आणि माझ्या प्रत्येक उद्याचं सुंदर स्वप्न आहेस.
+
+मला तुझ्यासोबत फक्त सुंदर क्षणच नाही, तर कठीण दिवससुद्धा जगायचे आहेत. तुझ्या आनंदात मनापासून हसायचं आहे आणि तुझ्या दुःखात तुला घट्ट मिठी मारून सांगायचं आहे की, *"मी आहे ना, काळजी करू नकोस!"*
+
+आपल्यात कधी रुसवे-फुगवे होतील, कधी मतभेद होतील, कधी परिस्थिती कठीण असेल… पण त्या प्रत्येक वेळी मला तुझा हात सोडायचा नाही. कारण मला परिपूर्ण आयुष्य नकोय, मला फक्त तुझ्यासोबतचं आयुष्य हवंय.
+
+माझं एकच स्वप्न आहे — आयुष्याच्या प्रत्येक वळणावर तू माझ्या सोबत असावीस. तुझ्या चेहऱ्यावरचं हसू जपता यावं, तुझी प्रत्येक छोटी इच्छा पूर्ण करता यावी आणि आयुष्याच्या शेवटच्या क्षणापर्यंत तुला असंच प्रेम करत राहता यावं.
+
+**मला प्रत्येक जन्मात तूच हवी आहेस… कारण या जन्मात तुझ्यावर प्रेम केल्यावर दुसरं काही मागावंसं वाटतच नाही.**
+
+कायम अशीच माझी राहा, माझ्या सोबत राहा आणि आपल्या प्रेमाची ही गोष्ट आपण दोघं मिळून आयुष्यभर लिहूया.
+
+**खूप खूप प्रेम करतो तुझ्यावर, माझ्या राणी! ❤️**
+
+फक्त तुझाच,  
+**आशिष ♡**`;
+
+
+        // ==========================================
+        // Ambient Background & Helper Functions
+        // ==========================================
+        function initAmbientBg() {
+            const bg = document.getElementById('ambient-bg');
+            if (!bg) return;
+            bg.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'ambient-dot';
+                const size = Math.random() * 6 + 3;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.top = `${Math.random() * 100 + 20}%`;
+                dot.style.animationDuration = `${Math.random() * 12 + 10}s`;
+                dot.style.animationDelay = `${Math.random() * 8}s`;
+                bg.appendChild(dot);
+            }
+        }
+
+        function showToast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.remove('opacity-0');
+            toastEl.classList.add('opacity-100');
+            setTimeout(() => {
+                toastEl.classList.remove('opacity-100');
+                toastEl.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        function fireConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 55,
+                    spread: 65,
+                    origin: { y: 0.6 },
+                    colors: ['#d4af6e', '#f3e8d2', '#a57d34', '#ffffff']
+                });
+            }
+        }
+
+        function triggerSoftSparkles() {
+            for (let i = 0; i < 10; i++) {
+                const sp = document.createElement('div');
+                sp.className = 'soft-sparkle';
+                const x = window.innerWidth / 2 + (Math.random() - 0.5) * 140;
+                const y = window.innerHeight / 2 + (Math.random() - 0.5) * 100;
+                sp.style.left = `${x}px`;
+                sp.style.top = `${y}px`;
+                sp.style.setProperty('--tx', `${(Math.random() - 0.5) * 120}px`);
+                sp.style.setProperty('--ty', `${-40 - Math.random() * 80}px`);
+                document.body.appendChild(sp);
+                setTimeout(() => sp.remove(), 1400);
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const icon = document.getElementById('music-icon');
+            if (!audio) return;
+            if (audio.paused) {
+                audio.play().then(() => {
+                    if (icon) icon.textContent = '♫';
+                    showToast("रोमँटिक संगीत सुरू झाले.");
+                }).catch(() => {
+                    showToast("कृपया your-romantic-song.mp3 फाईल फोल्डरमध्ये जोडा.");
+                });
+            } else {
+                audio.pause();
+                if (icon) icon.textContent = '♪';
+            }
+        }
+
+        // ==========================================
+        // Gift 1: Love Letter
+        // ==========================================
+        function renderLoveLetter() {
+            progressContainer.classList.add('hidden');
+            clearTimeout(letterTimer);
+            cardContentEl.innerHTML = `
+                <div class="fade-in text-left">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="clearTimeout(letterTimer); renderGiftHub();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">Love Letter</span>
+                    </div>
+                    <h2 class="font-serif-mr text-2xl gold-text-gradient text-center mb-4">तुझ्यासाठी एक पत्र</h2>
+                    <div class="p-5 rounded-2xl bg-[#16110d] border border-[#d4af6e]/35 shadow-inner max-h-64 overflow-y-auto letter-scroll">
+                        <p id="typed-letter" class="font-sans text-sm sm:text-base text-[#f3e8d2] whitespace-pre-wrap leading-loose" style="word-spacing: 0.14em;"></p>
+                    </div>
+                </div>
+            `;
+            const typedEl = document.getElementById('typed-letter');
+            let i = 0;
+            function typeNext() {
+                if (!typedEl || i >= secretLetterText.length) return;
+                typedEl.textContent += secretLetterText.charAt(i);
+                i++;
+                letterTimer = setTimeout(typeNext, 28);
+            }
+            typeNext();
+        }
+
+        // ==========================================
+        // Gift 2: 10 Photo Memories
+        // ==========================================
+        function renderPhotoMemories() {
+            progressContainer.classList.add('hidden');
+            const p = memoryPhotos[currentPhotoIndex];
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="renderGiftHub();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">${currentPhotoIndex + 1} / ${memoryPhotos.length}</span>
+                    </div>
+                    <h2 class="font-serif-mr text-2xl gold-text-gradient mb-3">10 खास आठवणी</h2>
+                    <div class="rounded-2xl overflow-hidden border border-[#d4af6e]/40 bg-[#16110d] mb-4 shadow-lg">
+                        <img src="${p.url}" alt="Memory ${currentPhotoIndex + 1}" class="w-full h-56 object-cover" />
+                        <p class="p-4 text-xs sm:text-sm text-[#f3e8d2] leading-relaxed">${p.caption}</p>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <button onclick="prevPhoto()" ${currentPhotoIndex === 0 ? 'disabled' : ''}
+                            class="flex-1 py-2.5 rounded-full border border-[#d4af6e]/40 text-[#e5cb94] text-xs font-medium disabled:opacity-35 hover:bg-[#d4af6e]/10 transition-all">
+                            ← आधीचा
+                        </button>
+                        <button onclick="nextPhoto()" ${currentPhotoIndex === memoryPhotos.length - 1 ? 'disabled' : ''}
+                            class="flex-1 py-2.5 rounded-full gold-btn text-xs font-semibold disabled:opacity-35 transition-all">
+                            पुढचा →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // Gift 3: Reasons Why You're Special
+        // ==========================================
+        let currentReasonIdx = 0;
+        function renderReasonsJar() {
+            progressContainer.classList.add('hidden');
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="renderGiftHub();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">Jar of Hearts</span>
+                    </div>
+                    <h2 class="font-serif-mr text-2xl gold-text-gradient mb-2">तू का खास आहेस?</h2>
+                    <p class="text-xs text-[#b9a88e] mb-5">खालील बटणावर प्रत्येक वेळी क्लिक केल्यावर एक नवीन कारण दिसेल.</p>
+                    <div id="reason-display" class="min-h-[110px] p-5 rounded-2xl bg-[#16110d] border border-[#d4af6e]/35 flex items-center justify-center text-sm sm:text-base text-[#f3e8d2] leading-relaxed mb-5">
+                        ${reasonsList[currentReasonIdx]}
+                    </div>
+                    <button onclick="showNextReason()"
+                        class="gold-btn w-full py-3 rounded-full text-xs font-semibold tracking-wider uppercase transition-all">
+                        पुढचं कारण पहा (${currentReasonIdx + 1}/${reasonsList.length})
+                    </button>
+                </div>
+            `;
+        }
+
+        function showNextReason() {
+            currentReasonIdx = (currentReasonIdx + 1) % reasonsList.length;
+            triggerSoftSparkles();
+            renderReasonsJar();
+        }
+
+        // ==========================================
+        // Gift 4: Date Planner Spin Wheel
+        // ==========================================
+        const dateIdeas = [
+            "कॅण्डल लाईट डिनर आणि शांत गप्पा",
+            "पावसात लाँग ड्राईव्ह आणि आवडती गाणी",
+            "समुद्रकिनारी सूर्यास्त पाहत कॉफी",
+            "एकत्र मुव्ही नाईट आणि पॉपकॉर्न",
+            "सरप्राईज रोड ट्रिप"
+        ];
+        let wheelRotation = 0;
+
+        function renderSpinWheel() {
+            progressContainer.classList.add('hidden');
+            wheelRotation = 0;
+            const labels = ["डिनर", "ड्राईव्ह", "कॉफी", "मुव्ही", "ट्रिप"];
+            const slicesHtml = labels.map((label, idx) => {
+                const angle = idx * 72 + 36;
+                return `
+                    <div class="absolute inset-0 flex justify-center pt-5 pointer-events-none"
+                         style="transform: rotate(${angle}deg);">
+                        <span class="text-[11px] font-semibold tracking-wider text-[#f3e8d2] drop-shadow"
+                              style="transform: rotate(0deg);">
+                            ${label}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="renderGiftHub();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">Date Planner</span>
+                    </div>
+                    <h2 class="font-serif-mr text-2xl gold-text-gradient mb-1">डेट प्लॅनर व्हील</h2>
+                    <p class="text-xs text-[#b9a88e] mb-5">आपल्या पुढच्या भेटीचं सरप्राईज जाणून घेण्यासाठी व्हील फिरव.</p>
+
+                    <!-- Visual Spinning Wheel -->
+                    <div class="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto mb-5 flex items-center justify-center">
+                        <!-- Top Pointer -->
+                        <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-[#e5cb94] drop-shadow-md"></div>
+
+                        <!-- Wheel Circle -->
+                        <div id="love-wheel-el"
+                            class="w-full h-full rounded-full border-4 border-[#d4af6e] shadow-[0_0_25px_rgba(212,175,110,0.28)] relative overflow-hidden transition-transform duration-[3500ms] ease-[cubic-bezier(0.17,0.67,0.12,0.99)]"
+                            style="background: conic-gradient(#241a12 0deg 72deg, #3a2a1a 72deg 144deg, #1b130d 144deg 216deg, #42301e 216deg 288deg, #2a1e14 288deg 360deg);">
+                            ${slicesHtml}
+                        </div>
+
+                        <!-- Center Hub -->
+                        <div class="absolute w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[#e7cc90] to-[#a57d34] border-2 border-[#120e0a] shadow-lg flex items-center justify-center text-[#120e0a] text-sm sm:text-base font-bold z-10">
+                            ✦
+                        </div>
+                    </div>
+
+                    <div id="wheel-result" class="min-h-[84px] p-4 rounded-2xl bg-[#16110d] border border-[#d4af6e]/40 flex flex-col items-center justify-center text-center mb-5">
+                        <span class="text-xs text-[#b9a88e]">निकाल पाहण्यासाठी खालील बटण दाब</span>
+                    </div>
+                    <button id="spin-btn" onclick="spinLoveWheel()"
+                        class="gold-btn w-full py-3 rounded-full text-xs font-semibold tracking-wider uppercase transition-all">
+                        व्हील फिरवा
+                    </button>
+                </div>
+            `;
+        }
+
+        function spinLoveWheel() {
+            const wheelEl = document.getElementById('love-wheel-el');
+            const resEl = document.getElementById('wheel-result');
+            const btn = document.getElementById('spin-btn');
+            if (!wheelEl || !resEl) return;
+
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60');
+            }
+
+            const chosenIdx = Math.floor(Math.random() * dateIdeas.length);
+            const chosen = dateIdeas[chosenIdx];
+            const sliceCenterAngle = chosenIdx * 72 + 36;
+            const currentMod = wheelRotation % 360;
+            const targetOffset = (360 - sliceCenterAngle - currentMod + 360) % 360;
+            wheelRotation += 1440 + targetOffset;
+            wheelEl.style.transform = `rotate(${wheelRotation}deg)`;
+
+            resEl.innerHTML = `<span class="text-xs text-[#e5cb94] animate-pulse">व्हील फिरत आहे...</span>`;
+
+            setTimeout(() => {
+                fireConfetti();
+                triggerSoftSparkles();
+                userAnswers.push({ question: "डेट प्लॅनर व्हील", answer: `${chosen} (+ घट्ट मिठी & गोड किस mandatory)` });
+                resEl.innerHTML = `
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#c7a568] mb-1">आपली पुढची डेट</div>
+                    <div class="font-serif-mr text-lg text-[#f3e8d2] mb-1.5">${chosen}</div>
+                    <div class="text-[11px] text-[#e5cb94] italic">पण एक अट आहे... त्यासोबत एक घट्ट मिठी (Hug) आणि एक गोड किस (Kiss) mandatory आहे!</div>
+                `;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-60');
+                }
+            }, 3550);
+        }
+
+        // ==========================================
+        // 1. Welcome / Proposal Screen (Dark Espresso & Gold)
+        // ==========================================
+        function renderWelcome() {
+            progressContainer.classList.add('hidden');
+            cardEl.classList.add('black-gold-theme');
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="text-[10px] uppercase tracking-[0.38em] text-[#c7a568] font-medium mb-4">
+                        A Special Question
+                    </div>
+                    <h1 class="font-serif-en font-semibold text-3xl sm:text-5xl gold-text-gradient tracking-wider mb-2 leading-tight">
+                        Will you be mine, forever?
+                    </h1>
+                    <div class="gold-divider"><span>✦</span></div>
+                    <p class="font-serif-mr text-base sm:text-xl text-[#f3e8d2] mb-6 sm:mb-8 leading-relaxed">
+                        माझ्या आयुष्याची खास सोबती म्हणून कायम राहशील का?
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button onclick="handleProposalYes()"
+                            class="gold-btn w-full sm:w-auto py-3.5 px-9 rounded-full font-semibold text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:scale-[1.03]">
+                            हो, नक्कीच
+                        </button>
+                        <button id="no-btn" onmouseenter="moveNoButton()" onclick="moveNoButton()"
+                            class="w-full sm:w-auto py-3.5 px-8 rounded-full bg-transparent border border-[#d4af6e]/40 text-[#d8c39e] font-medium text-xs tracking-wide transition-all duration-200 hover:border-[#d4af6e] hover:bg-[#d4af6e]/10">
+                            थोडा विचार करते
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleProposalYes() {
+            fireConfetti();
+            triggerSoftSparkles();
+            userAnswers.push({
+                question: "Will you be mine, forever? माझ्या आयुष्याची खास सोबती म्हणून कायम राहशील का?",
+                answer: "हो, नक्कीच"
+            });
+            showToast("धन्यवाद... आजचा दिवस खूप खास झाला.");
+            setTimeout(() => {
+                renderGameMenu();
+            }, 900);
+        }
+
+        // ==========================================
+        // 1.5 Mini-Games Menu (Dark Gold Luxury)
+        // ==========================================
+        function renderGameMenu() {
+            progressContainer.classList.add('hidden');
+            clearTimeout(gameTimer);
+            clearTimeout(letterTimer);
+
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="text-[10px] uppercase tracking-[0.3em] text-[#c7a568] font-medium mb-2">
+                        A Little Play
+                    </div>
+                    <h2 class="font-serif-mr text-2xl sm:text-3xl gold-text-gradient mb-1">
+                        आधी एक छोटा खेळ खेळूया
+                    </h2>
+                    <div class="gold-divider"><span>✦</span></div>
+                    <p class="text-[#b9a88e] text-xs sm:text-sm mb-6 leading-relaxed">
+                        तुझ्या खास भेटवस्तू अनलॉक करण्यासाठी यापैकी कोणताही एक गेम निवडून पूर्ण कर.
+                    </p>
+                    <div class="grid grid-cols-1 gap-3.5 text-left">
+                        <button onclick="renderHeartCatchGame()"
+                            class="relative overflow-hidden w-full px-5 py-4 rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all flex items-center justify-between group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#d4af6e]/80"></div>
+                            <div class="flex items-center gap-3.5 pl-1">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg group-hover:scale-110 transition-transform">
+                                    ♥
+                                </div>
+                                <div>
+                                    <div class="font-serif-mr text-lg text-[#f3e8d2] leading-tight">हार्ट कॅच गेम</div>
+                                    <div class="text-[11px] text-[#a89578]">5 चमकणारी हार्ट्स गोळा कर</div>
+                                </div>
+                            </div>
+                            <span class="text-[#d4af6e] text-xs font-medium group-hover:translate-x-1 transition-transform">खेळा →</span>
+                        </button>
+
+                        <button onclick="renderRingBoxGame()"
+                            class="relative overflow-hidden w-full px-5 py-4 rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all flex items-center justify-between group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#d4af6e]/80"></div>
+                            <div class="flex items-center gap-3.5 pl-1">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-serif-mr text-lg text-[#f3e8d2] leading-tight">खास बॉक्स शोधा</div>
+                                    <div class="text-[11px] text-[#a89578]">3 बॉक्सपैकी खरी अंगठी ओळख</div>
+                                </div>
+                            </div>
+                            <span class="text-[#d4af6e] text-xs font-medium group-hover:translate-x-1 transition-transform">खेळा →</span>
+                        </button>
+
+                        <button onclick="renderLoveMeterGame()"
+                            class="relative overflow-hidden w-full px-5 py-4 rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all flex items-center justify-between group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#d4af6e]/80"></div>
+                            <div class="flex items-center gap-3.5 pl-1">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-serif-mr text-lg text-[#f3e8d2] leading-tight">लव्ह लक मीटर</div>
+                                    <div class="text-[11px] text-[#a89578]">आपलं प्रेमळ कनेक्शन तपासून बघ</div>
+                                </div>
+                            </div>
+                            <span class="text-[#d4af6e] text-xs font-medium group-hover:translate-x-1 transition-transform">खेळा →</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function prevPhoto() {
+            if (currentPhotoIndex > 0) {
+                currentPhotoIndex--;
+                renderPhotoMemories();
+            }
+        }
+
+        function nextPhoto() {
+            if (currentPhotoIndex < memoryPhotos.length - 1) {
+                currentPhotoIndex++;
+                renderPhotoMemories();
+            }
+        }
+
+        // ==========================================
+        // 2. Curated Gift Collection Hub (Dark Gold Theme)
+        // ==========================================
+        function renderGiftHub() {
+            progressContainer.classList.add('hidden');
+            clearTimeout(letterTimer);
+            clearTimeout(gameTimer);
+
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="text-[10px] uppercase tracking-[0.3em] text-[#c7a568] font-medium mb-2">
+                        Curated For You
+                    </div>
+                    <h2 class="font-serif-mr text-2xl sm:text-3xl gold-text-gradient mb-1">
+                        तुझ्यासाठी खास भेटवस्तू
+                    </h2>
+                    <div class="gold-divider"><span>✦</span></div>
+                    <p class="text-[#b9a88e] text-xs sm:text-sm mb-6 leading-relaxed">
+                        माझ्या मनातल्या काही गोष्टी आणि आपल्या आठवणी—तुझ्या आवडीने एक-एक उघडून बघ.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 text-center">
+                        <!-- Gift Box 1: Love Letter -->
+                        <button onclick="renderLoveLetter()"
+                            class="relative overflow-hidden rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all p-4 pt-6 group">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-5 h-full bg-[#d4af6e]/5 pointer-events-none"></div>
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-[#d4af6e]/70"></div>
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                                </div>
+                                <div class="font-serif-mr text-base text-[#f3e8d2] leading-tight mb-0.5">लव्ह लेटर</div>
+                                <div class="text-[10px] text-[#a89578]">मनापासून लिहिलेलं पत्र</div>
+                            </div>
+                        </button>
+
+                        <!-- Gift Box 2: 10 Memories -->
+                        <button onclick="currentPhotoIndex = 0; renderPhotoMemories();"
+                            class="relative overflow-hidden rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all p-4 pt-6 group">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-5 h-full bg-[#d4af6e]/5 pointer-events-none"></div>
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-[#d4af6e]/70"></div>
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+                                </div>
+                                <div class="font-serif-mr text-base text-[#f3e8d2] leading-tight mb-0.5">10 खास आठवणी</div>
+                                <div class="text-[10px] text-[#a89578]">तुझे फोटो आणि माझे शब्द</div>
+                            </div>
+                        </button>
+
+                        <!-- Gift Box 3: Reasons Why You're Special -->
+                        <button onclick="renderReasonsJar()"
+                            class="relative overflow-hidden rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all p-4 pt-6 group">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-5 h-full bg-[#d4af6e]/5 pointer-events-none"></div>
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-[#d4af6e]/70"></div>
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                                </div>
+                                <div class="font-serif-mr text-base text-[#f3e8d2] leading-tight mb-0.5">तू का खास आहेस</div>
+                                <div class="text-[10px] text-[#a89578]">10 खास कारणं</div>
+                            </div>
+                        </button>
+
+                        <!-- Gift Box 4: Date Planner Wheel -->
+                        <button onclick="renderSpinWheel()"
+                            class="relative overflow-hidden rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all p-4 pt-6 group">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-5 h-full bg-[#d4af6e]/5 pointer-events-none"></div>
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-[#d4af6e]/70"></div>
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div class="font-serif-mr text-base text-[#f3e8d2] leading-tight mb-0.5">डेट प्लॅनर व्हील</div>
+                                <div class="text-[10px] text-[#a89578]">पुढच्या भेटीचं सरप्राईज</div>
+                            </div>
+                        </button>
+
+                        <!-- Gift Box 5: Our Dreams / Bucket List -->
+                        <button onclick="renderBucketList()"
+                            class="sm:col-span-2 relative overflow-hidden rounded-xl bg-[#1a140f] border border-[#d4af6e]/35 hover:border-[#d4af6e] hover:shadow-lg transition-all px-4 sm:px-5 py-4 group text-left flex items-center justify-between">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#d4af6e]/80"></div>
+                            <div class="relative z-10 flex items-center gap-3.5 pl-1">
+                                <div class="w-10 h-10 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 flex items-center justify-center text-[#e5cb94] group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-serif-mr text-base text-[#f3e8d2] leading-tight">आपली स्वप्नं & बकेट लिस्ट</div>
+                                    <div class="text-[10px] text-[#a89578]">माझ्यासोबत तुला काय करायचंय आणि जगायचंय ते लिही</div>
+                                </div>
+                            </div>
+                            <span class="text-[#d4af6e] text-xs font-medium group-hover:translate-x-1 transition-transform">लिहा →</span>
+                        </button>
+
+                        <!-- Gift Box 6: Quiz & WhatsApp -->
+                        <button onclick="currentStep = 0; renderQuestion();"
+                            class="sm:col-span-2 gold-btn relative overflow-hidden rounded-xl hover:shadow-xl transition-all px-4 sm:px-5 py-4 group text-left flex items-center justify-between">
+                            <div class="relative z-10 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-black/15 border border-black/20 flex items-center justify-center text-[#120e0a] group-hover:scale-110 transition-transform">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-serif-mr text-lg text-[#120e0a] font-semibold leading-tight">लव्ह क्विझ</div>
+                                    <div class="text-[11px] text-[#2d2215]">तीन खास प्रश्न आणि तुझा खास मेसेज</div>
+                                </div>
+                            </div>
+                            <span class="text-[#120e0a] text-sm font-semibold group-hover:translate-x-1 transition-transform">उघडा →</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Game 1: Heart Catch
+        let heartScore = 0;
+        function renderHeartCatchGame() {
+            heartScore = 0;
+            clearTimeout(gameTimer);
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-3">
+                        <button onclick="clearTimeout(gameTimer); renderGameMenu();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[11px] px-3 py-1 rounded-full bg-[#d4af6e]/10 border border-[#d4af6e]/40 font-medium text-[#e5cb94]">
+                            Score: <span id="heart-score">0</span> / 5
+                        </span>
+                    </div>
+                    <h3 class="font-serif-mr text-2xl gold-text-gradient mb-1">हार्ट कॅच गेम</h3>
+                    <p class="text-xs text-[#c7b69d] mb-4">बॉक्समध्ये दिसणाऱ्या चमकत्या हार्टवर क्लिक कर.</p>
+                    <div id="game-area" class="relative w-full h-56 rounded-2xl bg-gradient-to-b from-[#1a140f] to-[#0d0a07] border border-[#d4af6e]/50 shadow-inner overflow-hidden mb-3"></div>
+                </div>
+            `;
+            spawnGameHeart();
+        }
+
+        function spawnGameHeart() {
+            const area = document.getElementById('game-area');
+            if (!area) return;
+            area.innerHTML = '';
+
+            const heart = document.createElement('button');
+            heart.innerText = '♥';
+            heart.className = 'absolute w-11 h-11 rounded-full bg-[#faf3ec] border-2 border-[#d4af7a] text-2xl text-[#6e122b] shadow-lg hover:scale-110 transition-transform cursor-pointer select-none flex items-center justify-center';
+            const maxX = Math.max(20, area.clientWidth - 52);
+            const maxY = Math.max(20, area.clientHeight - 52);
+            heart.style.left = Math.floor(Math.random() * maxX) + 'px';
+            heart.style.top = Math.floor(Math.random() * maxY) + 'px';
+
+            heart.onclick = () => {
+                clearTimeout(gameTimer);
+                heartScore++;
+                const scoreEl = document.getElementById('heart-score');
+                if (scoreEl) scoreEl.innerText = heartScore;
+                triggerSoftSparkles();
+
+                if (heartScore >= 5) {
+                    fireConfetti();
+                    showToast("खूप छान! तुझ्या भेटवस्तू अनलॉक झाल्या आहेत.");
+                    setTimeout(() => renderGiftHub(), 900);
+                } else {
+                    spawnGameHeart();
+                }
+            };
+
+            area.appendChild(heart);
+            gameTimer = setTimeout(() => {
+                if (heartScore < 5 && document.getElementById('game-area')) {
+                    spawnGameHeart();
+                }
+            }, 1350);
+        }
+
+        // Game 2: Find the Ring
+        let winningBoxIdx = 0;
+        function renderRingBoxGame() {
+            winningBoxIdx = Math.floor(Math.random() * 3);
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-3">
+                        <button onclick="renderGameMenu();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">Pick One</span>
+                    </div>
+                    <h3 class="font-serif-mr text-2xl gold-text-gradient mb-1">खास बॉक्स शोधा</h3>
+                    <p class="text-xs text-[#c7b69d] mb-6">या तीन लक्झरी बॉक्सपैकी कोणत्या बॉक्समध्ये अंगठी लपली आहे?</p>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3.5 mb-5">
+                        ${[0, 1, 2].map(i => `
+                            <button id="ring-box-${i}" onclick="pickRingBox(${i})"
+                                class="relative overflow-hidden h-24 sm:h-28 rounded-xl bg-gradient-to-b from-[#1f1812] to-[#120e0a] border border-[#d4af6e]/60 hover:border-[#e5cb94] hover:scale-105 text-[#f3e8d2] font-serif-en italic text-xl sm:text-2xl transition-all flex flex-col items-center justify-center shadow-lg">
+                                <div class="absolute top-0 left-0 right-0 h-1 bg-[#d4af6e]/80"></div>
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-[#d4af6e] mb-1 not-italic font-sans">Box</span>
+                                <span>0${i + 1}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="ring-msg" class="text-xs font-medium text-[#e5cb94] min-h-[20px]"></div>
+                </div>
+            `;
+        }
+
+        function pickRingBox(idx) {
+            const btn = document.getElementById(`ring-box-${idx}`);
+            const msg = document.getElementById('ring-msg');
+            if (!btn) return;
+
+            if (idx === winningBoxIdx) {
+                btn.innerHTML = '<span class="text-3xl not-italic">💍</span>';
+                btn.classList.remove('from-[#1f1812]', 'to-[#120e0a]');
+                btn.classList.add('bg-[#2a2118]', 'border-2', 'border-[#e5cb94]');
+                fireConfetti();
+                if (msg) msg.innerText = "बरोबर! तुला खास अंगठी सापडली आहे.";
+                setTimeout(() => renderGiftHub(), 1100);
+            } else {
+                btn.innerHTML = '<span class="text-sm not-italic text-[#c7b69d]">रिकामं</span>';
+                btn.classList.add('opacity-45');
+                if (msg) msg.innerText = "यात नाहीये... दुसरा बॉक्स उघडून बघ.";
+            }
+        }
+
+        // Game 3: Love Luck Meter
+        function renderLoveMeterGame() {
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex justify-between items-center mb-3">
+                        <button onclick="renderGameMenu();" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">Compatibility</span>
+                    </div>
+                    <h3 class="font-serif-mr text-2xl gold-text-gradient mb-1">लव्ह लक मीटर</h3>
+                    <p class="text-xs text-[#c7b69d] mb-5">आपलं कनेक्शन किती टक्के जुळतं हे तपासण्यासाठी खालील बटण दाब.</p>
+                    <div class="p-6 rounded-2xl bg-[#16110d] border border-[#d4af6e]/35 shadow-inner mb-6">
+                        <div class="w-full h-3 rounded-full bg-[#2a2118] overflow-hidden mb-4">
+                            <div id="love-meter-fill" class="h-full bg-gradient-to-r from-[#a57d34] via-[#e7cc90] to-[#c9a152] transition-all duration-1000 ease-out" style="width: 0%"></div>
+                        </div>
+                        <div id="love-meter-text" class="font-serif-en italic text-4xl gold-text-gradient">0%</div>
+                    </div>
+                    <button id="meter-btn" onclick="startLoveMeter()"
+                        class="gold-btn w-full py-3 rounded-full text-sm font-semibold shadow-md transition-all">
+                        तपासून पहा
+                    </button>
+                </div>
+            `;
+        }
+
+        function startLoveMeter() {
+            const btn = document.getElementById('meter-btn');
+            const fill = document.getElementById('love-meter-fill');
+            const text = document.getElementById('love-meter-text');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60');
+            }
+            setTimeout(() => {
+                if (fill) fill.style.width = '100%';
+                if (text) text.innerText = '100% Perfect Match';
+                fireConfetti();
+                triggerSoftSparkles();
+                showToast("तुझ्या खास भेटवस्तू अनलॉक झाल्या आहेत.");
+                setTimeout(() => renderGiftHub(), 1300);
+            }, 300);
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            if (!noBtn) return;
+            const cardRect = cardEl.getBoundingClientRect();
+            const isMobile = window.innerWidth < 640;
+            const maxX = isMobile ? 30 : Math.max(20, cardRect.width - noBtn.offsetWidth - 50);
+            const randomX = Math.floor(Math.random() * maxX) - (maxX / 2);
+            const randomY = Math.floor(Math.random() * 50) - 25;
+            noBtn.style.position = 'relative';
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            noBtn.innerText = "होच म्हण ना...";
+        }
+
+        // ==========================================
+        // 6.5 Our Dreams / Bucket List (Dark Gold Theme)
+        // ==========================================
+        let bucketListItems = [];
+
+        function renderBucketList() {
+            progressContainer.classList.add('hidden');
+            const itemsHtml = bucketListItems.length === 0
+                ? `<div class="text-xs text-[#c7b69d] italic py-4 text-center">अजून काही लिहिलेलं नाही... तुझी पहिली इच्छा वरती लिही!</div>`
+                : bucketListItems.map((item, idx) => `
+                    <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-[#16110d] border border-[#d4af6e]/35 text-left">
+                        <span class="text-xs sm:text-sm text-[#f3e8d2] leading-snug"><span class="text-[#d4af6e] font-semibold mr-1.5">${idx + 1}.</span>${item}</span>
+                        <button onclick="removeBucketItem(${idx})" class="text-[11px] text-[#c7a568] hover:text-[#f3e8d2] px-1.5">✕</button>
+                    </div>
+                `).join('');
+
+            cardContentEl.innerHTML = `
+                <div class="fade-in text-left">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="renderGiftHub()" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">Our Dreams</span>
+                    </div>
+                    <h2 class="font-serif-mr text-2xl gold-text-gradient mb-1 text-center">
+                        आपली स्वप्नं & बकेट लिस्ट
+                    </h2>
+                    <p class="text-[#c7b69d] text-xs mb-5 text-center leading-relaxed">
+                        तुला माझ्यासोबत जे करायचं आहे, जिथे फिरायचं आहे किंवा जसं आयुष्य जगायचं आहे—ते सगळं इथे लिही.
+                    </p>
+                    <div class="flex gap-2 mb-4">
+                        <input id="bucket-input" type="text" placeholder="उदा. पावसात लाँग ड्राईव्ह..."
+                            onkeydown="if(event.key==='Enter') addBucketItem();"
+                            class="flex-1 min-w-0 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#16110d] border border-[#d4af6e]/40 focus:border-[#e5cb94] focus:outline-none text-sm text-[#f3e8d2] placeholder-[#8f7d65]" />
+                        <button onclick="addBucketItem()"
+                            class="gold-btn px-3 sm:px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all shrink-0">
+                            + जोडा
+                        </button>
+                    </div>
+                    <div class="space-y-2 max-h-44 overflow-y-auto letter-scroll mb-5 pr-1">
+                        ${itemsHtml}
+                    </div>
+                    ${bucketListItems.length > 0 ? `
+                        <button onclick="shareBucketListWhatsApp()"
+                            class="w-full py-3 rounded-full bg-[#1f5c3a] hover:bg-[#18482d] text-[#f3e8d2] text-xs font-medium shadow-md transition-all">
+                            ही स्वप्नांची लिस्ट WhatsApp वर पाठवा
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function addBucketItem() {
+            const input = document.getElementById('bucket-input');
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) {
+                showToast("आधी तुझी इच्छा किंवा स्वप्न लिही.");
+                return;
+            }
+            bucketListItems.push(val);
+            userAnswers.push({ question: "माझ्यासोबतचं स्वप्न (Bucket List)", answer: val });
+            triggerSoftSparkles();
+            renderBucketList();
+        }
+
+        function removeBucketItem(idx) {
+            bucketListItems.splice(idx, 1);
+            renderBucketList();
+        }
+
+        function shareBucketListWhatsApp() {
+            let msg = "माझी आपल्यासोबतची स्वप्नांची लिस्ट (Bucket List):\n\n";
+            bucketListItems.forEach((item, i) => {
+                msg += `${i + 1}. ${item}\n`;
+            });
+            const url = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==========================================
+        // 7. Quiz & WhatsApp Share (Dark Gold Theme)
+        // ==========================================
+        function renderQuestion() {
+            progressContainer.classList.remove('hidden');
+            selectedOptionForCurrent = null;
+
+            const q = questions[currentStep];
+            progressBar.style.width = `${(currentStep / questions.length) * 100}%`;
+
+            const optionsHtml = q.options.map((opt, idx) => `
+                <button id="opt-btn-${idx}" onclick="selectOption(${idx})"
+                    class="w-full px-4 py-3 rounded-xl bg-[#16110d] border border-[#d4af6e]/35 hover:border-[#e5cb94] text-[#f3e8d2] text-sm text-left transition-all">
+                    ${opt.text}
+                </button>
+            `).join('');
+
+            cardContentEl.innerHTML = `
+                <div class="fade-in text-left">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="renderGiftHub()" class="text-xs text-[#d4af6e] font-medium hover:underline">← मागे जा</button>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">
+                            ${currentStep + 1} / ${questions.length}
+                        </span>
+                    </div>
+                    <div class="text-xs text-[#c7a568] mb-1">${q.label}</div>
+                    <h2 class="font-serif-mr text-xl gold-text-gradient mb-4 leading-snug">
+                        ${q.question}
+                    </h2>
+                    <div class="space-y-2.5 mb-4">
+                        ${optionsHtml}
+                    </div>
+                    <div class="mb-5">
+                        <label for="custom-answer-input" class="block text-xs text-[#c7b69d] mb-1.5">
+                            किंवा तुझ्या शब्दांत उत्तर लिही:
+                        </label>
+                        <input id="custom-answer-input" type="text" oninput="handleCustomAnswer(this.value)"
+                            placeholder="इथे तुझं उत्तर लिही..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#16110d] border border-[#d4af6e]/40 focus:border-[#e5cb94] focus:outline-none text-sm text-[#f3e8d2] placeholder-[#8f7d65]" />
+                    </div>
+                    <button id="next-btn" onclick="goNext()"
+                        class="gold-btn w-full py-3 rounded-full text-sm font-semibold transition-all opacity-45 cursor-not-allowed">
+                        ${currentStep === questions.length - 1 ? 'पूर्ण करा & WhatsApp वर पाठवा' : 'पुढचा प्रश्न →'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectOption(idx) {
+            const q = questions[currentStep];
+            selectedOptionForCurrent = q.options[idx].reply;
+            const customInput = document.getElementById('custom-answer-input');
+            if (customInput) customInput.value = '';
+            q.options.forEach((_, i) => {
+                const btn = document.getElementById(`opt-btn-${i}`);
+                if (!btn) return;
+                if (i === idx) {
+                    btn.classList.remove('border-[#d4af6e]/35', 'bg-[#16110d]');
+                    btn.classList.add('border-[#e5cb94]', 'bg-[#d4af6e]/20', 'font-medium');
+                } else {
+                    btn.classList.remove('border-[#e5cb94]', 'bg-[#d4af6e]/20', 'font-medium');
+                    btn.classList.add('border-[#d4af6e]/35', 'bg-[#16110d]');
+                }
+            });
+            unlockNextButton();
+        }
+
+        function handleCustomAnswer(val) {
+            const trimmed = val.trim();
+            const q = questions[currentStep];
+            if (trimmed.length > 0) {
+                selectedOptionForCurrent = trimmed;
+                q.options.forEach((_, i) => {
+                    const btn = document.getElementById(`opt-btn-${i}`);
+                    if (btn) {
+                        btn.classList.remove('border-[#e5cb94]', 'bg-[#d4af6e]/20', 'font-medium');
+                        btn.classList.add('border-[#d4af6e]/35', 'bg-[#16110d]');
+                    }
+                });
+                unlockNextButton();
+            } else {
+                selectedOptionForCurrent = null;
+                lockNextButton();
+            }
+        }
+
+        function unlockNextButton() {
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) nextBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+        }
+
+        function lockNextButton() {
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) nextBtn.classList.add('opacity-45', 'cursor-not-allowed');
+        }
+
+        function goNext() {
+            if (!selectedOptionForCurrent) {
+                showToast("कृपया आधी या प्रश्नाचे उत्तर निवडा किंवा लिहा.");
+                return;
+            }
+            const q = questions[currentStep];
+            userAnswers.push({ question: q.question, answer: selectedOptionForCurrent });
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                renderQuestion();
+            } else {
+                renderFinalScreen();
+            }
+        }
+
+        function renderFinalScreen() {
+            progressBar.style.width = '100%';
+            fireConfetti();
+            let message = "प्रपोजलची उत्तरे:\n\n";
+            userAnswers.forEach((item, index) => {
+                message += `${index + 1}. ${item.question}\nउत्तर: ${item.answer}\n\n`;
+            });
+            const whatsappUrl = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+            cardContentEl.innerHTML = `
+                <div class="fade-in">
+                    <div class="text-[11px] uppercase tracking-[0.25em] text-[#c7a568] font-semibold mb-3">
+                        Thank You
+                    </div>
+                    <h1 class="font-serif-mr text-3xl gold-text-gradient mb-3">
+                        खूप धन्यवाद
+                    </h1>
+                    <p class="text-[#c7b69d] text-sm mb-7 leading-relaxed">
+                        तुझ्या प्रत्येक उत्तराने हा क्षण अधिकच खास झाला आहे. ही सर्व उत्तरे आता WhatsApp वर पाठव.
+                    </p>
+                    <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-3.5 px-6 rounded-full bg-[#1f5c3a] hover:bg-[#18482d] text-[#f3e8d2] text-sm font-medium shadow-md transition-all flex items-center justify-center mb-4">
+                        WhatsApp वर पाठवा
+                    </a>
+                    <div class="flex items-center justify-center gap-5 text-xs">
+                        <button onclick="renderGiftHub()" class="text-[#d4af6e] hover:underline">← गिफ्ट्सवर जा</button>
+                        <button onclick="startJourney()" class="text-[#c7b69d] hover:underline">सुरुवातीपासून पहा</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startJourney() {
+            clearTimeout(gameTimer);
+            clearTimeout(letterTimer);
+            userAnswers = [];
+            currentStep = -1;
+            currentPhotoIndex = 0;
+            selectedOptionForCurrent = null;
+            renderWelcome();
+        }
+
+        window.onload = () => {
+            initAmbientBg();
+            renderWelcome();
+        };
+    </script>
+</body>
+</html>
