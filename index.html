@@ -416,6 +416,9 @@
         // ==========================================
         // Gift 2: 10 Photo Memories
         // ==========================================
+                // ==========================================
+        // Gift 2: 10 Photo Memories (Full Image - No Crop Fix)
+        // ==========================================
         function renderPhotoMemories() {
             progressContainer.classList.add('hidden');
             const p = memoryPhotos[currentPhotoIndex];
@@ -426,17 +429,20 @@
                         <span class="text-[10px] uppercase tracking-[0.2em] text-[#c7a568] font-semibold">${currentPhotoIndex + 1} / ${memoryPhotos.length}</span>
                     </div>
                     <h2 class="font-serif-mr text-2xl gold-text-gradient mb-3">10 खास आठवणी</h2>
-                    <div class="rounded-2xl overflow-hidden border border-[#d4af6e]/40 bg-[#080604] mb-4 shadow-lg">
-                        
-<img
-    src="${p.url}"
-    alt="Memory ${currentPhotoIndex + 1}"
-    class="block w-full h-auto max-h-[65vh] object-contain mx-auto rounded-xl"
-    loading="lazy"
-/>
-
-                        <p class="p-4 text-xs sm:text-sm text-[#f3e8d2] leading-relaxed">${p.caption}</p>
+                    
+                    <div class="rounded-2xl border border-[#d4af6e]/40 bg-[#080604] mb-4 shadow-lg overflow-hidden">
+                        <!-- Image wrapper: फोटो न कापता पूर्ण दिसण्यासाठी -->
+                        <div class="w-full flex items-center justify-center bg-black/70 p-2 sm:p-3">
+                            <img
+                                src="${p.url}"
+                                alt="Memory ${currentPhotoIndex + 1}"
+                                class="w-full h-auto max-h-[55vh] sm:max-h-[60vh] object-contain rounded-lg"
+                                loading="lazy"
+                            />
+                        </div>
+                        <p class="p-4 text-xs sm:text-sm text-[#f3e8d2] leading-relaxed border-t border-[#d4af6e]/20 bg-[#120e0a]">${p.caption}</p>
                     </div>
+
                     <div class="flex justify-between gap-3">
                         <button onclick="prevPhoto()" ${currentPhotoIndex === 0 ? 'disabled' : ''}
                             class="flex-1 py-2.5 rounded-full border border-[#d4af6e]/40 text-[#e5cb94] text-xs font-medium disabled:opacity-35 hover:bg-[#d4af6e]/10 transition-all">
